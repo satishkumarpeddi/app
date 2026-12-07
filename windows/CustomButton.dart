@@ -1,10 +1,7 @@
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 
-void main() {
-  runApp(const MyApp());
-}
+void main() => runApp(const MyApp());
 
-// Main application
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -14,61 +11,48 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('Custom Button Demo'),
-          backgroundColor: Colors.blue,
-        ),
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CustomButton(
-                text: 'Home',
-                icon: Icons.home,
-                color: Colors.blue,
-                onPressed: () {
-                  print('Home button clicked');
-                },
-              ),
-
-              const SizedBox(height: 20),
-
-              CustomButton(
-                text: 'Settings',
-                icon: Icons.settings,
-                color: Colors.green,
-                onPressed: () {
-                  print('Settings button clicked');
-                },
-              ),
-
-              const SizedBox(height: 20),
-
-              CustomButton(
-                text: 'Delete',
-                icon: Icons.delete,
-                color: Colors.red,
-                onPressed: () {
-                  print('Delete button clicked');
-                },
-              ),
-            ],
+          title: const Text(
+            "Custom Button Interface",
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
+        ),
+        body: Builder(
+          builder: (context) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CustomButton(
+                    title: "Home",
+                    color: Colors.blue,
+                    icon: Icons.settings,
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("You clicked on Home")),
+                      );
+                    },
+                  ),
+
+                  SizedBox(height: 10),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
   }
 }
 
-// Reusable custom widget
 class CustomButton extends StatelessWidget {
-  final String text;
+  final String title;
   final IconData icon;
   final Color color;
   final VoidCallback onPressed;
 
   const CustomButton({
     super.key,
-    required this.text,
+    required this.title,
     required this.icon,
     required this.color,
     required this.onPressed,
@@ -79,11 +63,11 @@ class CustomButton extends StatelessWidget {
     return ElevatedButton.icon(
       onPressed: onPressed,
       icon: Icon(icon),
-      label: Text(text),
+      label: Text(title),
       style: ElevatedButton.styleFrom(
         backgroundColor: color,
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        foregroundColor: Colors.amber,
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       ),
     );
   }
